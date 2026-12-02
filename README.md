@@ -127,7 +127,8 @@ Ces noms décrivent les affectations prévues et ne correspondent pas tous à de
 
 Idées ou services potentiels qui nécessitent encore réflexion, tests ou validation.
 
-- [ ] À définir
+- [ ] tout faire en Imago OCI
+- [ ] autre idées a définir ?
 
 ---
 
@@ -135,8 +136,8 @@ Idées ou services potentiels qui nécessitent encore réflexion, tests ou valid
 
 ### Organisation
 
-- Les services sont principalement isolés dans des **conteneurs LXC**.
-- **Alpine Linux** est privilégié pour les services légers.
+- Les services sont principalement dans des **conteneurs LXC**.
+- **Alpine Linux** est privilégié quand c'est possible ( service Python, Nextcloud car package dispo, pas de soucis vis a vis de musl etc ).
 - **Nginx** et **Cloudflared** partagent le même conteneur LXC.
 - Les workloads nécessitant une virtualisation complète sont exécutés dans des **VM**, notamment la future VM Windows avec **GPU passthrough**.
 - Les VM de laboratoire peuvent changer de système selon les expérimentations.
@@ -154,17 +155,14 @@ Les tags précisent le rôle, l'OS et l'usage de chaque VM ou conteneur, en comp
 Leur ordre d'affichage est organisé pour faciliter la lecture des pastilles de couleur :
 
 - **En premier** : le rôle principal, par exemple `1_web`, `1_reverse_proxy` ou `gaming_serveur`.
-- **Ensuite** : les rôles ou précisions complémentaires.
-- **En fin de liste** : le système d'exploitation.
-- **Éventuellement en dernier** : `prod`, pour identifier un service de production.
+- **ensuite** : le système d'exploitation `OS_Alpine`, `OS_Debian`. 
+- **Éventuellement en dernier** : `prod`, pour identifier un service de production. ( pas vraiment "production" au sense pro du terme mais tout comme, principalement pour BeamNG France )
 
-Le préfixe `1_` permet de contrôler le classement des tags.
+Le préfixe `1_` permet de contrôler l'emplacement des tags.
 
 ### Adressage et identifiants
 
-Les adresses de l'infrastructure utilisent le réseau **192.168.0.x**.
-
-Pour les VM et conteneurs, l'identifiant correspond au dernier octet de l'adresse IP précédé du préfixe visuel `1` :
+Les adresses IP, **192.168.0.x**, dont X correspond au deux dernier digit de l'ID :
 
 ```text
 ID = 100 + dernier octet de l'IP
@@ -175,8 +173,8 @@ ID = 100 + dernier octet de l'IP
 151 → 192.168.0.51
 ```
 
-- L'hôte **pve** utilise **192.168.0.5**. Le repère « 105 » suit cette convention, mais ne constitue pas un VMID.
-- Aucune adresse inférieure à **192.168.0.5** n'est attribuée aux machines de cette infrastructure.
+- L'hôte **pve** utilise **192.168.0.5**.
+- Aucune adresse inférieure à **192.168.0.5** n'est attribuée aux VM/CT sur le proxmox.
 - Les VM et conteneurs utilisent des adresses à dernier octet inférieur à **100**, en dehors de la plage DHCP automatique située au-dessus de **.100**.
 - Cette correspondance est une convention d'administration : Proxmox n'attribue pas automatiquement l'IP à partir du VMID.
 

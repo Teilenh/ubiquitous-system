@@ -32,46 +32,46 @@ Proxmox VE — pve
 │   ├── 109 — cloudflared-nginx
 │   │   ├── LXC / Alpine Linux
 │   │   ├── Nginx + Cloudflared
-│   │   └── Volume : pve/data — 6 Gio
+│   │   └── Volume : pve/data - 6 Gio
 │   │
 │   ├── 110 — Searxng
 │   │   ├── LXC / Alpine Linux
-│   │   └── Volume : pve/data — 6 Gio
+│   │   └── Volume : pve/data - 6 Gio
 │   │
 │   ├── 111 — PiHole
 │   │   ├── LXC / Alpine Linux
-│   │   └── Volume : pve/data — 8 Gio
+│   │   └── Volume : pve/data - 8 Gio
 │   │
 │   ├── 112 — lampp-labo
 │   │   ├── LXC / Alpine Linux
-│   │   └── Volume : pve/data — 20 Gio
+│   │   └── Volume : pve/data - 20 Gio
 │   │
 │   ├── 130 — DEMO
 │   │   ├── VM de laboratoire
-│   │   ├── Volumes : Fast-nvme — 40 + 60 Gio
-│   │   └── Volume auxiliaire : pve/data — 4 Mio
+│   │   ├── Volumes : Fast-nvme - 40 + 60 Gio
+│   │   └── Volume auxiliaire : pve/data - 4 Mio
 │   │
 │   └── 131 — Qube
 │       ├── VM de laboratoire
-│       └── Volume : Fast-nvme — 64 Gio
+│       └── Volume : Fast-nvme - 64 Gio
 │
 ├── Pool : BeamNG-france
 │   ├── 121 — BotHudson
 │   │   ├── LXC / Alpine Linux
-│   │   └── Volume : pve/data — 6 Gio
+│   │   └── Volume : pve/data - 6 Gio
 │   │
 │   └── 150 — BngFR-web
 │       ├── LXC / Alpine Linux
-│       └── Volume : pve/data — 4 Gio
+│       └── Volume : pve/data - 4 Gio
 │
 └── Pool : Gaming
     ├── 140 — tm-server
     │   ├── LXC / Debian
-    │   └── Volumes : Fast-nvme — 5 + 19,19 Gio
+    │   └── Volumes : Fast-nvme - 5 + 19,19 Gio
     │
     └── 151 — BeamMP-earth
         ├── LXC / Alpine Linux
-        └── Volume : Fast-nvme — 25 Gio
+        └── Volume : Fast-nvme - 25 Gio
 ```
 
 Les volumes indiqués correspondent à la configuration LVM actuelle :
@@ -101,12 +101,12 @@ Les services manquants seront redéployés sans reprise de données de l'ancienn
 | ID | Service | Pool | Type | OS | Tags prévus | Notes |
 |---|---|---|---|---|---|---|
 | **113** | **Keycloak** | Services | LXC | Alpine Linux | `1_OIDC`, `OS_Alpine` | Authentification / gestion des identités |
-| **114** | **Gitea** | Services | LXC | À confirmer — Alpine envisagé | `Git` | Hébergement de dépôts Git |
+| **114** | **Gitea** | Services | LXC | À confirmer - Alpine envisagé | `Git` | Hébergement de dépôts Git |
 | **115** | **Runner-git** | Services | VM | À définir | `Git`, `Runner` | Exécution des jobs Gitea Actions dans des conteneurs à l'intérieur de la VM |
 | **116** | **Nextcloud** | Services | LXC | Alpine Linux | Rôle à définir, `OS_Alpine` | Application et base de données sur SSD, données utilisateurs sur HDD |
 | **117** | **Grafana** | Services | LXC | À définir | `Monitoring` | Tableaux de bord / visualisation des métriques |
 | **135** | **WindowsVM** | Gaming | VM | Windows | `Gaming_Station` | GPU passthrough |
-| **141** | **Crafty Controller** | Gaming | LXC | À confirmer — Debian ou Alpine | `Gaming_Serveur` | Gestion de serveurs Minecraft |
+| **141** | **Crafty Controller** | Gaming | LXC | À confirmer - Debian ou Alpine | `Gaming_Serveur` | Gestion de serveurs Minecraft |
 
 ### Affectations de stockage prévues
 
@@ -158,7 +158,7 @@ Leur ordre d'affichage est organisé pour faciliter la lecture des pastilles de 
 - **En fin de liste** : le système d'exploitation.
 - **Éventuellement en dernier** : `prod`, pour identifier un service de production.
 
-Le préfixe `1_` permet de contrôler le classement des tags. Il ne définit pas une priorité de démarrage.
+Le préfixe `1_` permet de contrôler le classement des tags.
 
 ### Adressage et identifiants
 

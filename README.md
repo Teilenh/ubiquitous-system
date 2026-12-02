@@ -32,37 +32,37 @@ Proxmox VE — pve
 │   ├── 109 — cloudflared-nginx
 │   │   ├── LXC / Alpine Linux
 │   │   ├── Nginx + Cloudflared
-│   │   └── Volume : pve/data - 6 Gio
+│   │   └── Volume : Local-lvm - 6 Gio
 │   │
 │   ├── 110 — Searxng
 │   │   ├── LXC / Alpine Linux
-│   │   └── Volume : pve/data - 6 Gio
+│   │   └── Volume : Local-lvm - 6 Gio
 │   │
 │   ├── 111 — PiHole
 │   │   ├── LXC / Alpine Linux
-│   │   └── Volume : pve/data - 8 Gio
+│   │   └── Volume : Local-lvm - 8 Gio
 │   │
 │   ├── 112 — lampp-labo
 │   │   ├── LXC / Alpine Linux
-│   │   └── Volume : pve/data - 20 Gio
+│   │   └── Volume : Local-lvm - 20 Gio
 │   │
 │   ├── 130 — DEMO
 │   │   ├── VM de laboratoire
 │   │   ├── Volumes : Fast-nvme - 40 + 60 Gio
-│   │   └── Volume auxiliaire : pve/data - 4 Mio
+│   │   └── Volume auxiliaire : Local-lvm - 4 Mio
 │   │
 │   └── 131 — Qube
 │       ├── VM de laboratoire
 │       └── Volume : Fast-nvme - 64 Gio
 │
 ├── Pool : BeamNG-france
-│   ├── 121 — BotHudson
+│   ├── 121 — BotDiscord
 │   │   ├── LXC / Alpine Linux
-│   │   └── Volume : pve/data - 6 Gio
+│   │   └── Volume : Local-lvm - 6 Gio
 │   │
 │   └── 150 — BngFR-web
 │       ├── LXC / Alpine Linux
-│       └── Volume : pve/data - 4 Gio
+│       └── Volume : Local-lvm - 4 Gio
 │
 └── Pool : Gaming
     ├── 140 — tm-server
